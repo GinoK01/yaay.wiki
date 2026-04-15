@@ -1,3 +1,5 @@
+# YAAY Wiki
+
 This wiki documents YAAY end to end.
 
 The addon provides a secure, paginated GUI to claim Yamipa images as items, with per-path display control, hourly limits, and full locale support.
