@@ -83,8 +83,24 @@ build-all.bat
 If failure occurs:
 
 - Build core first and verify `target/YamipaPlugin-*.jar` exists.
+- In this checkout, the addon expects the core jar at `../yamipa/target/YamipaPlugin-*.jar`.
 - Ensure Maven and Java are installed.
 - Re-run with verbose Maven command to inspect dependency resolution.
+
+## Server has no internet
+
+If `libraries:` is used in `plugin.yml`, Paper/Folia tries to download `sqlite-jdbc` from its configured Maven repositories at startup.
+
+What to expect:
+
+1. If the library was already cached on the server, the plugin should load normally.
+2. If the library is not cached and the server cannot reach Maven Central or its mirror, startup can fail before the addon is enabled.
+
+Recommended fixes:
+
+1. Pre-warm the server cache by starting once with internet access.
+2. Mirror the dependency in an internal repository and point the server to it.
+3. Use an offline build profile that shades `sqlite-jdbc` back into the JAR for restricted environments.
 
 ## Debug checklist for production server
 
