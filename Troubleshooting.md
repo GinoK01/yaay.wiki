@@ -47,6 +47,28 @@ Possible causes:
 - Locale files are missing or malformed.
 - Database init failed (check startup warnings).
 
+## Editor button does not appear
+
+Possible causes:
+
+- Player lacks `yamipa.imgui.editor`.
+- `editor.enabled` is false.
+- `navigation.editor.slot` points at another button slot.
+
+## Search shows a barrier
+
+This is expected when the filter matches no images. The barrier uses `gui.search-empty` and replaces the glass filler in the empty slot (22 by default).
+
+## Image item was not returned from the editor
+
+The held item is stored in `plugins/YAAY/editor-sessions.yml` until it is returned.
+
+Checklist:
+
+1. Rejoin, or run `/imgui` while the session is still open.
+2. Confirm the file still contains the player entry.
+3. If the inventory was full, check the ground at the player's location.
+
 ## Reload does not apply changes
 
 Checklist:

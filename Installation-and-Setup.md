@@ -78,6 +78,7 @@ In `config.yml`:
 3. Confirm menu opens.
 4. Confirm visible images list matches your visibility patterns.
 5. Claim an item and verify metadata/appearance.
+6. Open search from the spyglass and the editor from the image editor button, if those features should be available.
 
 ## Upgrade notes
 

@@ -12,6 +12,8 @@ The addon provides a secure, paginated GUI to claim Yamipa images as items, with
 - Applies anti-exploit inventory protections.
 - Supports per-player hourly limits and claim cooldown.
 - Supports multilingual chat and GUI text.
+- Supports image search from the claim menu.
+- Supports an image size editor for existing Yamipa items.
 - Supports per-player language preference persistence in SQLite.
 - Supports per-path name, lore, and item option overrides through `display.yml`.
 - Keeps compatibility with Folia and Yamipa metadata.
@@ -23,6 +25,8 @@ The addon provides a secure, paginated GUI to claim Yamipa images as items, with
 - Visibility filtering (`public` and `private/<player>` patterns by default).
 - Extension-free display placeholders (`{filename}`, `{basename}`, `{filepath}`).
 - Language switch button in GUI with persistent player preference.
+- Search button in the claim menu.
+- Image size editor button in the claim menu (`yamipa.imgui.editor`).
 
 ## Quick Start
 
@@ -37,6 +41,7 @@ The addon provides a secure, paginated GUI to claim Yamipa images as items, with
 
 - [Installation and setup](Installation-and-Setup.md)
 - [Commands and permissions](Commands-and-Permissions.md)
+- [Search and image editor](Search-and-Editor.md)
 - [Configuration reference](Configuration-Reference.md)
 - [Language system](Language-System.md)
 - [API integration](API-Integration.md)
@@ -55,6 +60,7 @@ The addon stores data in:
 - `plugins/YAAY/display.yml`
 - `plugins/YAAY/locales/*.yml`
 - `plugins/YAAY/language-preferences.db`
+- `plugins/YAAY/editor-sessions.yml`
 
 ## Related Project Files
 

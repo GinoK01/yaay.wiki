@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Installation and setup](Installation-and-Setup)
 - [Commands and permissions](Commands-and-Permissions)
+- [Search and image editor](Search-and-Editor)
 - [Configuration reference](Configuration-Reference)
 - [Language system](Language-System)
 - [API integration](API-Integration)

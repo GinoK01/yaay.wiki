@@ -35,6 +35,17 @@ This page documents every addon configuration file and key.
 | command.reload-permission | string | yamipa.imgui.reload | Permission required for `/imgui reload`. |
 | command.reload-subcommand-enabled | boolean | true | Enables or disables reload subcommand handling. |
 
+### editor
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| editor.enabled | boolean | true | Shows the image size editor button in the claim menu. |
+| editor.permission | string | yamipa.imgui.editor | Permission required to open the editor. |
+| editor.min-width | int | 1 | Minimum editable width. |
+| editor.max-width | int | 30 | Maximum editable width (also capped by Yamipa). |
+| editor.min-height | int | 1 | Minimum editable height. |
+| editor.max-height | int | 30 | Maximum editable height (also capped by Yamipa). |
+
 ### visibility
 
 | Key | Type | Default | Description |
@@ -94,18 +105,23 @@ This page documents every addon configuration file and key.
 
 ### navigation
 
-For each navigation item (`previous`, `refresh`, `language`, `info`, `close`, `next`):
+For each navigation item (`previous`, `refresh`, `language`, `info`, `close`, `search`, `editor`, `next`):
 
 | Key pattern | Type | Description |
 |---|---|---|
 | navigation.<node>.slot | int | Slot position in inventory. |
 | navigation.<node>.material | string | Item material. |
 
-Additional key for language node:
+Additional keys:
 
 | Key | Type | Default | Description |
 |---|---|---|---|
 | navigation.language.enabled | boolean | true | Enables language switch button in GUI. |
+| navigation.search.enabled | boolean | true | Enables the search button. |
+| navigation.search.slot | int | 46 | Search button slot. |
+| navigation.search.material | string | SPYGLASS | Search button material. |
+| navigation.editor.slot | int | 45 | Editor button slot. |
+| navigation.editor.material | string | ITEM_FRAME | Editor button material. |
 
 ### empty-state
 
@@ -261,6 +277,22 @@ When a key is missing in current language:
 | {amount} | Item stack amount. |
 | {width} | Final width metadata value. |
 | {height} | Final height metadata value. |
+
+### Search placeholders
+
+| Placeholder | Meaning |
+|---|---|
+| {query} | Active search text. |
+
+### Editor placeholders
+
+| Placeholder | Meaning |
+|---|---|
+| {filename} | Image file basename. |
+| {current_width} | Width stored on the placed item. |
+| {current_height} | Height stored on the placed item. |
+| {width} | Draft width. |
+| {height} | Draft height. |
 
 ### Language button placeholders
 

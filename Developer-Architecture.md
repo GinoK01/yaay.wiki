@@ -15,7 +15,8 @@ This page explains how the addon is structured internally.
 - `config`: config loading and settings model.
 - `api`: public service contract and language change event for third-party plugins.
 - `display`: per-path display override parsing and resolution.
-- `gui`: menu session, rendering, click routing, claim flow.
+- `gui`: menu session, rendering, click routing, claim flow, and the image size editor UI.
+- `editor`: editor session, persisted held item, resize, and inventory-or-drop delivery.
 - `i18n`: locale loading, language resolution, player language persistence.
 - `limits`: hourly quota accounting.
 - `security`: inventory protection and dropped-item metadata normalization.
@@ -32,7 +33,8 @@ This page explains how the addon is structured internally.
 4. Plugin loads settings and applies them.
 5. Plugin registers command and listeners.
 6. Plugin registers `ImguiLanguageService` in Bukkit `ServicesManager`.
-7. Plugin starts optional config watcher.
+7. Plugin starts optional config watcher. The watcher ignores `editor-sessions.yml`.
+8. Plugin returns held editor items for players who are already online.
 
 ### `/imgui`
 
@@ -58,8 +60,18 @@ Per player session stores:
 
 - Current page.
 - Filename list snapshot.
+- Active search query, when set.
 - Slot to filename mapping.
 - Session token for inventory holder identity safety.
+
+### Editor session state
+
+The editor session is the owner of the placed image item.
+
+- State moves from editing to one terminal state: confirmed, cancelled, or recovered.
+- A second finish does not deliver the item again.
+- The held item is written to `editor-sessions.yml` before it is removed from the player.
+- `editor-sessions.yml` is ignored by the config watcher.
 
 ### Caches
 
@@ -110,6 +122,7 @@ Server runtime data directory:
 - `display.yml`
 - `locales/*.yml`
 - `language-preferences.db`
+- `editor-sessions.yml`
 
 ## Extension points for contributors
 
